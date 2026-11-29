@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SyReBIM Pitch Deck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #1a1a1a;
+            color: #f5f5f5;
+            overflow: hidden;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0d0d0d;
+        }
+
+        .slide {
+            width: 1920px;
+            height: 1080px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: none;
+            background: #1a1a1a;
+            padding: 80px 100px;
+            overflow: hidden;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide-number {
+            position: absolute;
+            bottom: 40px;
+            right: 60px;
+            font-size: 14px;
+            font-weight: 400;
+            color: #666;
+            letter-spacing: 0.5px;
+        }
+
+        /* Slide 1 - Cover */
+        .slide-1 {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .slide-1 .main-title {
+            font-size: 72px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 40px;
+            color: #f5f5f5;
+            letter-spacing: -1px;
+        }
+
+        .slide-1 .syrebim-logo {
+            font-size: 56px;
+            font-weight: 700;
+            color: #3b82f6;
+            margin-bottom: 24px;
+            letter-spacing: 2px;
+        }
+
+        .slide-1 .tagline {
+            font-size: 24px;
+            font-weight: 300;
+            color: #a0a0a0;
+            max-width: 900px;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        .slide-1 .built-in {
+            font-size: 20px;
+            font-weight: 500;
+            color: #3b82f6;
+            margin-bottom: 48px;
+            letter-spacing: 1px;
+        }
+
+        .slide-1 .human-purpose {
+            font-size: 22px;
+            font-weight: 400;
+            color: #e0e0e0;
+            max-width: 800px;
+            line-height: 1.5;
+            padding-top: 32px;
+            border-top: 1px solid #333;
+        }
+
+        /* General slide styles */
+        .slide-title {
+            font-size: 56px;
+            font-weight: 700;
+            color: #f5f5f5;
+            margin-bottom: 48px;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .body-text {
+            font-size: 24px;
+            font-weight: 300;
+            line-height: 1.7;
+            color: #d0d0d0;
+            max-width: 1400px;
+        }
+
+        .closing-line {
+            font-size: 28px;
+            font-weight: 500;
+            color: #3b82f6;
+            margin-top: 48px;
+            line-height: 1.4;
+        }
+
+        /* Slide 2 - Problem */
+        .slide-2 .visual-container {
+            display: flex;
+            gap: 40px;
+            margin-top: 60px;
+            align-items: center;
+        }
+
+        .fragmented-records {
+            display: flex;
+            gap: 20px;
+        }
+
+        .fragment {
+            width: 120px;
+            height: 160px;
+            background: #2a2a2a;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .arrow {
+            font-size: 48px;
+            color: #3b82f6;
+        }
+
+        .organized-record {
+            width: 200px;
+            height: 160px;
+            background: #3b82f6;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Slide 3 - Solution */
+        .slide-3 .solution-points {
+            display: flex;
+            gap: 60px;
+            margin-top: 60px;
+        }
+
+        .solution-point {
+            flex: 1;
+            padding: 32px;
+            background: #2a2a2a;
+            border-radius: 12px;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .solution-point h3 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #3b82f6;
+            margin-bottom: 16px;
+        }
+
+        .solution-point p {
+            font-size: 20px;
+            font-weight: 300;
+            color: #d0d0d0;
+            line-height: 1.5;
+        }
+
+        /* Slide 4 - Product */
+        .slide-4 .intro-line {
+            font-size: 22px;
+            font-weight: 400;
+            color: #a0a0a0;
+            margin-bottom: 40px;
+        }
+
+        .slide-4 .components-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .component {
+            padding: 32px;
+            background: #2a2a2a;
+            border-radius: 12px;
+        }
+
+        .component h3 {
+            font-size: 26px;
+            font-weight: 600;
+            color: #3b82f6;
+            margin-bottom: 12px;
+        }
+
+        .component p {
+            font-size: 18px;
+            font-weight: 300;
+            color: #d0d0d0;
+            line-height: 1.5;
+        }
+
+        .component.full-width {
+            grid-column: span 2;
+        }
+
+        /* Slide 5 - Workflow */
+        .slide-5 .workflow-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding: 0 40px;
+        }
+
+        .workflow-step {
+            text-align: center;
+            width: 180px;
+        }
+
+        .workflow-step .step-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: #3b82f6;
+            margin-bottom: 16px;
+        }
+
+        .workflow-step h4 {
+            font-size: 22px;
+            font-weight: 600;
+            color: #f5f5f5;
+            margin-bottom: 12px;
+        }
+
+        .workflow-step p {
+            font-size: 16px;
+            font-weight: 300;
+            color: #a0a0a0;
+            line-height: 1.4;
+        }
+
+        .workflow-arrow {
+            font-size: 36px;
+            color: #3b82f6;
+        }
+
+        /* Slide 6 - Impact */
+        .slide-6 .value-points {
+            margin-top: 48px;
+        }
+
+        .value-points ul {
+            list-style: none;
+        }
+
+        .value-points li {
+            font-size: 22px;
+            font-weight: 300;
+            color: #d0d0d0;
+            margin-bottom: 16px;
+            padding-left: 32px;
+            position: relative;
+        }
+
+        .value-points li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+            font-size: 28px;
+        }
+
+        .slide-6 .responsibility-statement {
+            margin-top: 48px;
+            padding: 32px;
+            background: #2a2a2a;
+            border-left: 4px solid #3b82f6;
+            border-radius: 8px;
+        }
+
+        .responsibility-statement p {
+            font-size: 20px;
+            font-weight: 400;
+            color: #e0e0e0;
+            line-height: 1.5;
+        }
+
+        /* Slide 7 - Case Study */
+        .slide-7 .evidence-label {
+            font-size: 20px;
+            font-weight: 600;
+            color: #3b82f6;
+            margin-top: 32px;
+            margin-bottom: 16px;
+        }
+
+        .slide-7 .evidence-text {
+            font-size: 22px;
+            font-weight: 300;
+            color: #d0d0d0;
+            margin-bottom: 32px;
+        }
+
+        .slide-7 .status-strip {
+            display: flex;
+            gap: 60px;
+            margin-top: 32px;
+            padding: 24px;
+            background: #2a2a2a;
+            border-radius: 8px;
+        }
+
+        .status-item h4 {
+            font-size: 18px;
+            font-weight: 500;
+            color: #a0a0a0;
+            margin-bottom: 8px;
+        }
+
+        .status-item p {
+            font-size: 22px;
+            font-weight: 600;
+            color: #f5f5f5;
+        }
+
+        .slide-7 .limitation {
+            margin-top: 32px;
+            font-size: 18px;
+            font-weight: 400;
+            color: #888;
+            font-style: italic;
+        }
+
+        /* Slide 8 - Users and Sustainability */
+        .slide-8 .two-zones {
+            display: flex;
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        .zone {
+            flex: 1;
+            padding: 40px;
+            background: #2a2a2a;
+            border-radius: 12px;
+        }
+
+        .zone h3 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #3b82f6;
+            margin-bottom: 24px;
+        }
+
+        .zone h4 {
+            font-size: 22px;
+            font-weight: 600;
+            color: #f5f5f5;
+            margin-bottom: 12px;
+            margin-top: 24px;
+        }
+
+        .zone p {
+            font-size: 18px;
+            font-weight: 300;
+            color: #d0d0d0;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .zone .bottom-line {
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid #444;
+            font-size: 20px;
+            font-weight: 500;
+            color: #e0e0e0;
+        }
+
+        .zone .disclosure {
+            margin-top: 24px;
+            font-size: 16px;
+            font-weight: 400;
+            color: #888;
+            font-style: italic;
+        }
+
+        /* Slide 9 - Roadmap */
+        .slide-9 .intro-copy {
+            font-size: 22px;
+            font-weight: 300;
+            color: #a0a0a0;
+            margin-bottom: 48px;
+            max-width: 1400px;
+        }
+
+        .slide-9 .roadmap-items {
+            display: flex;
+            gap: 40px;
+        }
+
+        .roadmap-item {
+            flex: 1;
+            padding: 40px;
+            background: #2a2a2a;
+            border-radius: 12px;
+            border-top: 4px solid #3b82f6;
+        }
+
+        .roadmap-item .planned-badge {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .roadmap-item h3 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #f5f5f5;
+            margin-bottom: 16px;
+        }
+
+        .roadmap-item p {
+            font-size: 18px;
+            font-weight: 300;
+            color: #d0d0d0;
+            line-height: 1.5;
+        }
+
+        .slide-9 .status-statement {
+            margin-top: 40px;
+            padding: 24px;
+            background: #2a2a2a;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 400;
+            color: #e0e0e0;
+        }
+
+        /* Slide 10 - Founder and Ask */
+        .slide-10 .founder-section {
+            margin-bottom: 48px;
+        }
+
+        .slide-10 .founder-name {
+            font-size: 32px;
+            font-weight: 700;
+            color: #3b82f6;
+            margin-bottom: 16px;
+        }
+
+        .slide-10 .founder-bio {
+            font-size: 20px;
+            font-weight: 300;
+            color: #d0d0d0;
+            line-height: 1.6;
+            max-width: 1200px;
+        }
+
+        .slide-10 .ask-section {
+            margin-top: 48px;
+        }
+
+        .slide-10 .ask-intro {
+            font-size: 22px;
+            font-weight: 400;
+            color: #e0e0e0;
+            margin-bottom: 32px;
+        }
+
+        .slide-10 .ask-list {
+            margin-bottom: 32px;
+        }
+
+        .ask-list h4 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #3b82f6;
+            margin-bottom: 24px;
+        }
+
+        .ask-list ul {
+            list-style: none;
+        }
+
+        .ask-list li {
+            font-size: 20px;
+            font-weight: 300;
+            color: #d0d0d0;
+            margin-bottom: 16px;
+            padding-left: 32px;
+            position: relative;
+        }
+
+        .ask-list li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+        }
+
+        .slide-10 .closing-line {
+            font-size: 24px;
+            font-weight: 500;
+            color: #3b82f6;
+            margin-top: 48px;
+            line-height: 1.5;
+            max-width: 1200px;
+        }
+
+        /* Navigation */
+        .nav-controls {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 16px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: #2563eb;
+        }
+
+        .nav-btn:disabled {
+            background: #444;
+            cursor: not-allowed;
+        }
+
+        .export-btn {
+            background: #10b981;
+        }
+
+        .export-btn:hover {
+            background: #059669;
+        }
+
+        /* Print styles for PDF export */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .presentation-container {
+                background: white;
+            }
+
+            .nav-controls {
+                display: none;
+            }
+
+            .slide {
+                position: relative;
+                top: auto;
+                left: auto;
+                transform: none;
+                page-break-after: always;
+                display: flex !important;
+                background: white;
+                color: #1a1a1a;
+            }
+
+            .slide-number {
+                color: #666;
+            }
+
+            .slide-1 {
+                background: white;
+            }
+
+            .slide-1 .main-title {
+                color: #1a1a1a;
+            }
+
+            .slide-1 .syrebim-logo {
+                color: #3b82f6;
+            }
+
+            .slide-1 .tagline {
+                color: #666;
+            }
+
+            .slide-1 .built-in {
+                color: #3b82f6;
+            }
+
+            .slide-1 .human-purpose {
+                color: #333;
+                border-top-color: #ccc;
+            }
+
+            .slide-title {
+                color: #1a1a1a;
+            }
+
+            .body-text {
+                color: #333;
+            }
+
+            .closing-line {
+                color: #3b82f6;
+            }
+
+            .fragment {
+                background: #f0f0f0;
+                color: #666;
+            }
+
+            .organized-record {
+                background: #3b82f6;
+            }
+
+            .solution-point {
+                background: #f5f5f5;
+            }
+
+            .component {
+                background: #f5f5f5;
+            }
+
+            .value-points li {
+                color: #333;
+            }
+
+            .value-points li::before {
+                color: #3b82f6;
+            }
+
+            .responsibility-statement {
+                background: #f5f5f5;
+            }
+
+            .responsibility-statement p {
+                color: #333;
+            }
+
+            .evidence-label {
+                color: #3b82f6;
+            }
+
+            .evidence-text {
+                color: #333;
+            }
+
+            .status-strip {
+                background: #f5f5f5;
+            }
+
+            .status-item h4 {
+                color: #666;
+            }
+
+            .status-item p {
+                color: #1a1a1a;
+            }
+
+            .limitation {
+                color: #888;
+            }
+
+            .zone {
+                background: #f5f5f5;
+            }
+
+            .zone h3 {
+                color: #3b82f6;
+            }
+
+            .zone h4 {
+                color: #1a1a1a;
+            }
+
+            .zone p {
+                color: #333;
+            }
+
+            .zone .bottom-line {
+                color: #333;
+                border-top-color: #ccc;
+            }
+
+            .zone .disclosure {
+                color: #888;
+            }
+
+            .intro-copy {
+                color: #666;
+            }
+
+            .roadmap-item {
+                background: #f5f5f5;
+            }
+
+            .roadmap-item h3 {
+                color: #1a1a1a;
+            }
+
+            .roadmap-item p {
+                color: #333;
+            }
+
+            .status-statement {
+                background: #f5f5f5;
+                color: #333;
+            }
+
+            .founder-name {
+                color: #3b82f6;
+            }
+
+            .founder-bio {
+                color: #333;
+            }
+
+            .ask-intro {
+                color: #333;
+            }
+
+            .ask-list h4 {
+                color: #3b82f6;
+            }
+
+            .ask-list li {
+                color: #333;
+            }
+
+            .ask-list li::before {
+                color: #3b82f6;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Cover -->
+        <div class="slide slide-1 active" data-slide="1">
+            <div class="main-title">Safer assessments begin with better information.</div>
+            <div class="syrebim-logo">SyReBIM</div>
+            <div class="tagline">A free, open source toolkit for documenting building and infrastructure damage after conflict and disasters, and supporting reconstruction planning.</div>
+            <div class="built-in">Built in Syria. Designed for field realities.</div>
+            <div class="human-purpose">Helping protect the engineers and field inspectors asked to assess damaged structures.</div>
+            <div class="slide-number">1</div>
+        </div>
+
+        <!-- Slide 2: The Problem -->
+        <div class="slide slide-2" data-slide="2">
+            <div class="slide-title">The assessment itself can carry risk.</div>
+            <div class="slide-content">
+                <div class="body-text">
+                    Engineers and field inspectors may be asked to document buildings whose condition is not yet fully understood. Their work can expose them to the hazards they are trying to record.
+                    <br><br>
+                    Yet assessment evidence often begins in separate photographs, notes, location records, and documents. When that information remains disconnected, it becomes harder to see what has been observed, where it belongs, what remains uncertain, and what needs follow up.
+                    <br><br>
+                    In low connectivity environments, collecting and transferring information adds another layer of friction.
+                </div>
+                <div class="visual-container">
+                    <div class="fragmented-records">
+                        <div class="fragment">Photo</div>
+                        <div class="fragment">Note</div>
+                        <div class="fragment">Location</div>
+                    </div>
+                    <div class="arrow">→</div>
+                    <div class="organized-record">Organized Record</div>
+                </div>
+                <div class="closing-line">The problem is not only collecting evidence. It is keeping that evidence useful, connected, and reviewable.</div>
+            </div>
+            <div class="slide-number">2</div>
+        </div>
+
+        <!-- Slide 3: The Solution -->
+        <div class="slide slide-3" data-slide="3">
+            <div class="slide-title">One evidence trail, from the field to the model.</div>
+            <div class="slide-content">
+                <div class="body-text">
+                    SyReBIM connects offline field observations and photographs with BIM based damage records, infrastructure assets, indicative repair estimates, reports, and GIS outputs.
+                    <br><br>
+                    It helps teams organise what they have observed, preserve the context of each record, and communicate the information needed for reconstruction planning.
+                    <br><br>
+                    The aim is not to make safety decisions on behalf of engineers. It is to give professionals better organised information to review before deciding what must happen next.
+                </div>
+                <div class="solution-points">
+                    <div class="solution-point">
+                        <h3>Capture offline</h3>
+                        <p>Record observations and photographs in the field, including GPS tagged information.</p>
+                    </div>
+                    <div class="solution-point">
+                        <h3>Connect the evidence</h3>
+                        <p>Link records to relevant building elements and infrastructure assets where the required model or asset information is available.</p>
+                    </div>
+                    <div class="solution-point">
+                        <h3>Make it usable</h3>
+                        <p>Review the records and export reports and GIS outputs for further assessment and planning.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">3</div>
+        </div>
+
+        <!-- Slide 4: The Product -->
+        <div class="slide slide-4" data-slide="4">
+            <div class="slide-title">A connected toolkit for damage documentation.</div>
+            <div class="slide-content">
+                <div class="intro-line">Each component has a defined role. Together, they support one documented workflow.</div>
+                <div class="components-grid">
+                    <div class="component">
+                        <h3>ResQ Field</h3>
+                        <p>An offline Android app for collecting GPS tagged observations and photographs in the field.</p>
+                    </div>
+                    <div class="component">
+                        <h3>ResQ for Revit</h3>
+                        <p>Links damage records to building elements, annotates photographs, tags infrastructure assets, estimates indicative repair needs, and exports Arabic and English PDF and XLSX reports and GIS maps.</p>
+                    </div>
+                    <div class="component">
+                        <h3>ResQ for Civil 3D</h3>
+                        <p>Synchronises infrastructure assets with the shared SyReBIM data package.</p>
+                    </div>
+                    <div class="component">
+                        <h3>.syrebim package</h3>
+                        <p>Moves assessment information between field and desktop tools.</p>
+                    </div>
+                    <div class="component full-width">
+                        <h3>Bilingual Knowledge Hub</h3>
+                        <p>Provides a web based knowledge resource in Arabic and English.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">4</div>
+        </div>
+
+        <!-- Slide 5: How it Works -->
+        <div class="slide slide-5" data-slide="5">
+            <div class="slide-title">From field observation to structured report.</div>
+            <div class="slide-content">
+                <div class="workflow-diagram">
+                    <div class="workflow-step">
+                        <div class="step-number">01</div>
+                        <h4>Capture</h4>
+                        <p>Collect observations and photographs offline in ResQ Field.</p>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step">
+                        <div class="step-number">02</div>
+                        <h4>Transfer</h4>
+                        <p>Package the assessment data in a .syrebim file and move it to the desktop workflow.</p>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step">
+                        <div class="step-number">03</div>
+                        <h4>Link</h4>
+                        <p>Import the records into Revit and connect observations to relevant building elements where a model is available. Infrastructure assets can be synchronised with Civil 3D.</p>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step">
+                        <div class="step-number">04</div>
+                        <h4>Review</h4>
+                        <p>Review the recorded observations and preserve their context. Missing information remains missing rather than being invented.</p>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step">
+                        <div class="step-number">05</div>
+                        <h4>Export</h4>
+                        <p>Generate Arabic and English reports, GIS maps, and indicative repair estimates when sufficient inputs are available.</p>
+                    </div>
+                </div>
+                <div class="closing-line">A field record should remain traceable as it moves between people and tools.</div>
+            </div>
+            <div class="slide-number">5</div>
+        </div>
+
+        <!-- Slide 6: Intended Impact and Responsibility -->
+        <div class="slide slide-6" data-slide="6">
+            <div class="slide-title">Designed to support safer assessment workflows.</div>
+            <div class="slide-content">
+                <div class="body-text">
+                    SyReBIM is built around a simple responsibility: the people documenting dangerous structures need information they can organise, review, and communicate.
+                    <br><br>
+                    By connecting observations, photographs, locations, and relevant model elements, the toolkit can help teams understand what has been documented, identify information gaps, and plan follow up inspections more carefully.
+                </div>
+                <div class="value-points">
+                    <ul>
+                        <li>Better organised damage observations.</li>
+                        <li>A clearer link between evidence and the relevant building or infrastructure asset.</li>
+                        <li>Offline collection for field conditions where connectivity is limited.</li>
+                        <li>Reports and maps that support review and communication.</li>
+                    </ul>
+                </div>
+                <div class="responsibility-statement">
+                    <p>SyReBIM records observations. It does not certify structural safety or determine whether a building is safe to enter. Professional judgement remains essential.</p>
+                </div>
+            </div>
+            <div class="slide-number">6</div>
+        </div>
+
+        <!-- Slide 7: Case Study -->
+        <div class="slide slide-7" data-slide="7">
+            <div class="slide-title">Al Raqqa, Syria: a retrospective case study.</div>
+            <div class="slide-content">
+                <div class="body-text">
+                    A retrospective case study was conducted on a damaged building in Al Raqqa governorate.
+                    <br><br>
+                    Damage observations and photographs were organised through the SyReBIM assessment workflow. Reports containing photographs of the documented damage were exported, and the observations were taken into account in the assessment.
+                </div>
+                <div class="evidence-label">What this demonstrates</div>
+                <div class="evidence-text">A documented example of the damage recording and reporting workflow applied to a real damaged building.</div>
+                <div class="status-strip">
+                    <div class="status-item">
+                        <h4>Product status</h4>
+                        <p>Ready for public release</p>
+                    </div>
+                    <div class="status-item">
+                        <h4>Revenue to date</h4>
+                        <p>None generated</p>
+                    </div>
+                </div>
+                <div class="limitation">This was a retrospective case study. Do not describe it as a live field deployment, a paid project, an independent validation, or a measured impact study.</div>
+            </div>
+            <div class="slide-number">7</div>
+        </div>
+
+        <!-- Slide 8: Users and Sustainability -->
+        <div class="slide slide-8" data-slide="8">
+            <div class="slide-title">An open source tool built for institutional use.</div>
+            <div class="slide-content">
+                <div class="two-zones">
+                    <div class="zone">
+                        <h3>Who it serves</h3>
+                        <h4>Engineers and field assessment teams</h4>
+                        <p>For documenting and reviewing building and infrastructure damage.</p>
+                        <h4>NGOs</h4>
+                        <p>For organising assessment records and supporting rehabilitation and reconstruction work.</p>
+                        <h4>Municipalities</h4>
+                        <p>For maintaining structured information about damaged buildings and infrastructure assets.</p>
+                    </div>
+                    <div class="zone">
+                        <h3>How it can endure</h3>
+                        <p>SyReBIM follows an open source, institutionally supported hybrid sustainability model. The core toolkit remains free under the MIT licence.</p>
+                        <p>Potential sources of support include universities, NGOs, UN agencies, government institutions, research grants, technology partners, and individual donors.</p>
+                        <div class="bottom-line">The software remains accessible. Institutional support can help sustain its development, maintenance, training, and adoption.</div>
+                        <div class="disclosure">No revenue has been generated to date. Potential funding sources are not confirmed partnerships or commitments.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">8</div>
+        </div>
+
+        <!-- Slide 9: Roadmap -->
+        <div class="slide slide-9" data-slide="9">
+            <div class="slide-title">The next step is deeper spatial understanding and interoperability.</div>
+            <div class="slide-content">
+                <div class="intro-copy">The current toolkit establishes the documentation and exchange workflow. The next phase is planned around richer spatial context, open model exchange, and decision support.</div>
+                <div class="roadmap-items">
+                    <div class="roadmap-item">
+                        <div class="planned-badge">Planned</div>
+                        <h3>Spatial capture</h3>
+                        <p>Develop richer spatial capture workflows to connect field observations with their physical context.</p>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="planned-badge">Planned</div>
+                        <h3>Expanded IFC interoperability</h3>
+                        <p>Strengthen interoperability with open BIM model exchange workflows.</p>
+                    </div>
+                    <div class="roadmap-item">
+                        <div class="planned-badge">Planned</div>
+                        <h3>Trained AI damage assessment assistant</h3>
+                        <p>Develop an AI assistant to support damage assessment workflows while keeping professional review central.</p>
+                    </div>
+                </div>
+                <div class="status-statement">These are planned roadmap items. They are not features of the current public release. SyReBIM does not use generative AI today.</div>
+            </div>
+            <div class="slide-number">9</div>
+        </div>
+
+        <!-- Slide 10: Founder and Ask -->
+        <div class="slide slide-10" data-slide="10">
+            <div class="slide-title">Built by an engineer. Ready for the next stage.</div>
+            <div class="slide-content">
+                <div class="founder-section">
+                    <div class="founder-name">Eng. Abdullah Al Ahmed</div>
+                    <div class="founder-bio">is a Syrian civil engineer and BIM professional, and the solo founder of SyReBIM. His experience spans structural engineering, BIM implementation, and multidisciplinary coordination. He has also contributed to BIM education through training activities, an OpenBIM lecture, and an online guest lecture at the University of East London.</div>
+                </div>
+                <div class="ask-section">
+                    <div class="ask-intro">SyReBIM is seeking support to move from a public release ready toolkit towards institutional evaluation, adoption, and long term sustainability.</div>
+                    <div class="ask-list">
+                        <h4>What we are looking for</h4>
+                        <ul>
+                            <li>Mentorship to refine the sustainability and business model.</li>
+                            <li>Guidance on institutional partnerships and pilot opportunities.</li>
+                            <li>Support with go to market strategy and adoption planning.</li>
+                            <li>Fundraising guidance and access to relevant grant opportunities.</li>
+                            <li>Strategic feedback on scaling an open source initiative from Syria.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="closing-line">The ambition is simple: help the people assessing damaged places work with better information, and make that knowledge useful for recovery.</div>
+            </div>
+            <div class="slide-number">10</div>
+        </div>
+    </div>
+
+    <div class="nav-controls">
+        <button class="nav-btn" id="prevBtn" onclick="prevSlide()">Previous</button>
+        <button class="nav-btn" id="nextBtn" onclick="nextSlide()">Next</button>
+        <button class="nav-btn export-btn" onclick="exportPDF()">Export PDF</button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 10;
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach(slide => slide.classList.remove('active'));
+            document.querySelector(`[data-slide="${n}"]`).classList.add('active');
+
+            document.getElementById('prevBtn').disabled = n === 1;
+            document.getElementById('nextBtn').disabled = n === totalSlides;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        async function exportPDF() {
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF('l', 'mm', [297, 210]); // A4 landscape
+            const slides = document.querySelectorAll('.slide');
+
+            for (let i = 0; i < slides.length; i++) {
+                const slide = slides[i];
+                slide.classList.add('active');
+
+                const canvas = await html2canvas(slide, {
+                    scale: 2,
+                    useCORS: true,
+                    logging: false,
+                    backgroundColor: '#ffffff'
+                });
+
+                const imgData = canvas.toDataURL('image/png');
+                const imgWidth = 297;
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+                if (i > 0) {
+                    pdf.addPage();
+                }
+
+                pdf.addImage(imgData, 'PNG', 0, 0, imgWidth, imgHeight);
+                slide.classList.remove('active');
+            }
+
+            // Restore current slide
+            showSlide(currentSlide);
+
+            pdf.save('SyReBIM_Pitch_Deck.pdf');
+        }
+
+        // Initialize
+        showSlide(1);
+    </script>
+</body>
+</html>
